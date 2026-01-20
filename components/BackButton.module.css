@@ -1,0 +1,39 @@
+.backButton {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #333;
+  padding: 10px 15px;
+  transition: color 0.3s;
+}
+
+.backButton:hover {
+  color: #666;
+}
+
+.hidden {
+  display: none;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .backButton {
+    top: 25px;
+    left: 30px;
+    font-size: 28px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .backButton {
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    padding: 5px 10px;
+  }
+}

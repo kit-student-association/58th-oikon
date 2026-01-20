@@ -1,0 +1,60 @@
+.quizEndScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.content {
+  text-align: center;
+}
+
+.endTitle {
+  font-size: 36px;
+  font-style: italic;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.submitButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 20px 60px;
+  font-size: 22px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: block;
+  margin: 0 auto;
+  font-family: inherit;
+}
+
+.submitButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .endTitle {
+    font-size: 30px;
+    margin-bottom: 35px;
+  }
+
+  .submitButton {
+    padding: 18px 50px;
+    font-size: 20px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .endTitle {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .submitButton {
+    padding: 15px 40px;
+    font-size: 16px;
+  }
+}

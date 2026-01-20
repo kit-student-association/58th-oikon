@@ -1,0 +1,83 @@
+.videosScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.detailTitle {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.videoItem {
+  background: white;
+  border: 2px solid #333;
+  padding: 50px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 18px;
+  color: #333;
+  font-family: inherit;
+}
+
+.videoItem:hover {
+  background: #ff6b6b;
+  color: white;
+  border-color: #ff6b6b;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .videosScreen {
+    padding-top: 80px;
+  }
+
+  .detailTitle {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .videoGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 550px;
+  }
+
+  .videoItem {
+    padding: 40px 25px;
+    font-size: 16px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .videosScreen {
+    padding-top: 60px;
+  }
+
+  .detailTitle {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 300px;
+  }
+
+  .videoItem {
+    padding: 40px 20px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,160 @@
+.flowScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.flowTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.flowHeader {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.flowMainTitle {
+  font-size: 32px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.flowVenue {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.flowAddress {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.flowLink {
+  display: inline-block;
+  color: #4a90e2;
+  text-decoration: none;
+  font-size: 18px;
+  border-bottom: 1px solid #4a90e2;
+  transition: all 0.3s;
+}
+
+.flowLink:hover {
+  color: #357abd;
+  border-bottom-color: #357abd;
+}
+
+.flowSchedule {
+  margin-top: 40px;
+  text-align: left;
+  max-width: 500px;
+  width: 100%;
+}
+
+.flowScheduleItem {
+  background: white;
+  border: 2px solid #333;
+  padding: 25px 30px;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #333;
+}
+
+.flowTime {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .flowScreen {
+    padding-top: 80px;
+  }
+
+  .flowTitle {
+    font-size: 36px;
+    margin-bottom: 40px;
+  }
+
+  .flowMainTitle {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .flowVenue {
+    font-size: 18px;
+  }
+
+  .flowAddress {
+    font-size: 16px;
+  }
+
+  .flowLink {
+    font-size: 16px;
+  }
+
+  .flowSchedule {
+    max-width: 400px;
+  }
+
+  .flowScheduleItem {
+    padding: 20px 25px;
+    font-size: 16px;
+  }
+
+  .flowTime {
+    font-size: 18px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .flowScreen {
+    padding-top: 60px;
+  }
+
+  .flowTitle {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .flowMainTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .flowVenue {
+    font-size: 16px;
+  }
+
+  .flowAddress {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .flowLink {
+    font-size: 14px;
+  }
+
+  .flowSchedule {
+    margin-top: 30px;
+    max-width: 280px;
+  }
+
+  .flowScheduleItem {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .flowTime {
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+}

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第58期学友会</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 375px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .screen {
+            display: none;
+            min-height: 667px;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe8f0 100%);
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 委員会別の背景色 */
+        .screen.yakuinkai {
+            background: linear-gradient(to bottom, #ffffff 0%, #a8d0ff 100%);
+        }
+
+        .screen.koho {
+            background: linear-gradient(to bottom, #ffffff 0%, #a8f5a8 100%);
+        }
+
+        .screen.album {
+            background: linear-gradient(to bottom, #ffffff 0%, #b3e5fc 100%);
+        }
+
+        .screen.health {
+            background: linear-gradient(to bottom, #ffffff 0%, #ffe699 100%);
+        }
+
+        .screen.chiiki {
+            background: linear-gradient(to bottom, #ffffff 0%, #ffcc99 100%);
+        }
+
+        .screen.kotsu {
+            background: linear-gradient(to bottom, #ffffff 0%, #7a94c4 100%);
+        }
+
+        .screen.kodaisai {
+            background: linear-gradient(to bottom, #ffffff 0%, #ffb3b3 100%);
+        }
+
+        .screen-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+            padding: 5px 10px;
+        }
+
+        .back-button:hover {
+            color: #666;
+        }
+
+        /* スタート画面 */
+        #start {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .click-start {
+            font-style: italic;
+            font-size: 14px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .click-start:hover {
+            color: #333;
+        }
+
+        /* ホーム画面 */
+        #home {
+            padding-top: 80px;
+        }
+
+        .menu-title {
+            text-align: center;
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .menu-button {
+            background: white;
+            border: 2px solid #333;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .menu-button:hover {
+            background: #333;
+            color: white;
+        }
+
+        .menu-button.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* 過去動画・写真画面共通 */
+        .move-title, .picture-title, .flow-title {
+            text-align: center;
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .detail-title {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Flow画面 */
+        #flow {
+            padding-top: 60px;
+        }
+
+        .flow-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .flow-main-title {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .flow-venue {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .flow-address {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .flow-link {
+            display: inline-block;
+            color: #4a90e2;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid #4a90e2;
+            transition: all 0.3s;
+        }
+
+        .flow-link:hover {
+            color: #357abd;
+            border-bottom-color: #357abd;
+        }
+
+        .flow-schedule {
+            margin-top: 30px;
+            text-align: left;
+            max-width: 280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .flow-schedule-item {
+            background: white;
+            border: 2px solid #333;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .flow-time {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .move-grid, .picture-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .move-button, .picture-item {
+            background: white;
+            border: 2px solid #333;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .move-button:hover, .picture-item:hover {
+            background: #333;
+            color: white;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .video-item {
+            background: white;
+            border: 2px solid #333;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .video-item:hover {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+        /* クイズ画面 */
+        #quiz {
+            padding-top: 80px;
+        }
+
+        .quiz-title {
+            text-align: center;
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .quiz-subtitle {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 40px;
+            color: #666;
+        }
+
+        .quiz-time {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .quiz-time-label {
+            text-align: center;
+            font-size: 12px;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .start-quiz-button, .submit-button {
+            background: white;
+            border: 2px solid #333;
+            padding: 15px 40px;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .start-quiz-button:hover, .submit-button:hover {
+            background: #333;
+            color: white;
+        }
+
+        /* クイズ質問画面 */
+        #quiz-question {
+            padding-top: 60px;
+        }
+
+        #quiz-question .back-button {
+            display: none;
+        }
+
+        .question-title {
+            text-align: center;
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 280px;
+            margin: 0 auto 30px;
+        }
+
+        .answer-button {
+            background: white;
+            border: 2px solid #333;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 24px;
+            font-style: italic;
+            color: #333;
+        }
+
+        .answer-button:hover {
+            background: #333;
+            color: white;
+        }
+
+        /* クイズ終了画面 */
+        #quiz-end, #quiz-complete {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .end-title {
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .end-message {
+            font-size: 18px;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* 霧のトランジション */
+        .fog-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+        }
+
+        .fog-transition.animate {
+            opacity: 1;
+        }
+
+        .fog {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.3) 20%,
+                rgba(255, 255, 255, 0.6) 40%,
+                rgba(255, 255, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0.6) 60%,
+                rgba(255, 255, 255, 0.3) 80%,
+                transparent 100%);
+            opacity: 0;
+        }
+
+        .fog-transition.animate .fog {
+            animation: fogMove 1s ease-in-out;
+        }
+
+        .fog1 {
+            top: 0;
+            animation-delay: 0s;
+        }
+
+        .fog2 {
+            top: 0;
+            animation-delay: 0.15s;
+            opacity: 0.7;
+        }
+
+        .fog3 {
+            top: 0;
+            animation-delay: 0.3s;
+            opacity: 0.5;
+        }
+
+        @keyframes fogMove {
+            0% {
+                left: -100%;
+                opacity: 0;
+            }
+            25% {
+                opacity: 1;
+            }
+            50% {
+                left: 0;
+                opacity: 1;
+            }
+            75% {
+                opacity: 1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <!-- スタート画面 -->
+        <div class="screen active" id="start">
+            <div class="screen-label">/start</div>
+            <div>
+                <div class="title">第58期学友会<br>追い出しコンパ</div>
+                <div class="click-start" onclick="goToScreen('home')">click start</div>
+            </div>
+        </div>
+
+        <!-- ホーム画面 -->
+        <div class="screen" id="home">
+            <div class="screen-label">/home</div>
+            <div class="menu-title">menu</div>
+            <div class="menu-grid">
+                <div class="menu-button" id="quiz-button" onclick="goToScreen('quiz')">quiz</div>
+                <div class="menu-button" onclick="goToScreen('flow')">flow</div>
+                <div class="menu-button" onclick="goToScreen('picture')">picture</div>
+                <div class="menu-button" onclick="goToScreen('move')">move</div>
+            </div>
+        </div>
+
+        <!-- Flow画面 -->
+        <div class="screen" id="flow">
+            <div class="screen-label">/flow</div>
+            <button class="back-button" onclick="goToScreen('home')">←</button>
+            <div class="flow-title">flow</div>
+            <div class="flow-header">
+                <div class="flow-main-title">第58期学友会<br>追い出しコンパ</div>
+                <div class="flow-venue">会場: ラグナヴェール金沢</div>
+                <div class="flow-address">石川県金沢市兼六町2-5</div>
+                <a href="https://kanazawa.lagunaveil.com/" target="_blank" class="flow-link">ラグナヴェール金沢 公式サイト</a>
+            </div>
+            <div class="flow-schedule">
+                <div class="flow-schedule-item">
+                    <div class="flow-time">18:00~</div>
+                    <div>追い出しコンパ開始</div>
+                </div>
+                <div class="flow-schedule-item">
+                    <div class="flow-time">20:00~</div>
+                    <div>追い出しコンパ終了</div>
+                </div>
+                <div class="flow-schedule-item">
+                    <div class="flow-time">20:45~</div>
+                    <div>解散予定</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 過去動画画面 -->
+        <div class="screen" id="move">
+            <div class="screen-label">/move</div>
+            <button class="back-button" onclick="goToScreen('home')">←</button>
+            <div class="move-title">move</div>
+            <div class="move-grid">
+                <div class="move-button" onclick="goToScreen('move-detail')">OB.OG</div>
+                <div class="move-button" onclick="goToScreen('message')">message</div>
+            </div>
+        </div>
+
+        <!-- OB.OG選択画面 -->
+        <div class="screen" id="move-detail">
+            <div class="screen-label">/move/OB.OG</div>
+            <button class="back-button" onclick="goToScreen('move')">←</button>
+            <div class="move-title">move</div>
+            <div class="detail-title">OB.OG</div>
+            <div class="move-grid">
+                <div class="move-button" onclick="goToCommitteeVideo('yakuinkai', 'move-detail')">役員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('koho', 'move-detail')">広報委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('album', 'move-detail')">アルバム編集委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('health', 'move-detail')">学生健康委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('chiiki', 'move-detail')">学生地域活動推進委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('kotsu', 'move-detail')">交通安全対策専門委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('kodaisai', 'move-detail')">工大祭実行委員会</div>
+            </div>
+        </div>
+
+        <!-- メッセージ選択画面 -->
+        <div class="screen" id="message">
+            <div class="screen-label">/move/message</div>
+            <button class="back-button" onclick="goToScreen('move')">←</button>
+            <div class="move-title">move</div>
+            <div class="detail-title">message</div>
+            <div class="move-grid">
+                <div class="move-button" onclick="goToCommitteeVideo('yakuinkai', 'message')">役員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('koho', 'message')">広報委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('album', 'message')">アルバム編集委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('health', 'message')">学生健康委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('chiiki', 'message')">学生地域活動推進委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('kotsu', 'message')">交通安全対策専門委員会</div>
+                <div class="move-button" onclick="goToCommitteeVideo('kodaisai', 'message')">工大祭実行委員会</div>
+            </div>
+        </div>
+
+        <!-- 委員会別動画画面 -->
+        <div class="screen" id="committee-videos">
+            <div class="screen-label" id="video-label">/move/...</div>
+            <button class="back-button" id="video-back-btn" onclick="backFromVideo()">←</button>
+            <div class="detail-title" id="video-title">委員会名</div>
+            <div class="video-grid">
+                <div class="video-item">動画 1</div>
+                <div class="video-item">動画 2</div>
+                <div class="video-item">動画 3</div>
+                <div class="video-item">動画 4</div>
+                <div class="video-item">動画 5</div>
+                <div class="video-item">動画 6</div>
+            </div>
+        </div>
+
+        <!-- 写真画面 -->
+        <div class="screen" id="picture">
+            <div class="screen-label">/picture</div>
+            <button class="back-button" onclick="goToScreen('home')">←</button>
+            <div class="picture-title">picture</div>
+            <div class="picture-list">
+                <div class="picture-item" onclick="goToCommitteePicture('yakuinkai')">役員会</div>
+                <div class="picture-item" onclick="goToCommitteePicture('koho')">広報委員会</div>
+                <div class="picture-item" onclick="goToCommitteePicture('album')">アルバム編集委員会</div>
+                <div class="picture-item" onclick="goToCommitteePicture('health')">学生健康委員会</div>
+                <div class="picture-item" onclick="goToCommitteePicture('chiiki')">学生地域活動推進委員会</div>
+                <div class="picture-item" onclick="goToCommitteePicture('kotsu')">交通安全対策専門委員会</div>
+                <div class="picture-item" onclick="goToCommitteePicture('kodaisai')">工大祭実行委員会</div>
+            </div>
+        </div>
+
+        <!-- 写真詳細画面 -->
+        <div class="screen" id="picture-detail">
+            <div class="screen-label">/picture...</div>
+            <button class="back-button" onclick="goToScreen('picture')">←</button>
+            <div class="detail-title" id="picture-title">委員会名</div>
+            <div class="video-grid">
+                <div class="video-item">動画 1</div>
+                <div class="video-item">動画 2</div>
+                <div class="video-item">動画 3</div>
+                <div class="video-item">動画 4</div>
+            </div>
+        </div>
+
+        <!-- クイズ画面 -->
+        <div class="screen" id="quiz">
+            <div class="screen-label">/quiz</div>
+            <button class="back-button" onclick="goToScreen('home')">←</button>
+            <div class="quiz-title">quiz</div>
+            <div class="quiz-subtitle">to be continue</div>
+            <div class="quiz-time">17:30</div>
+            <div class="quiz-time-label">click start</div>
+            <button class="start-quiz-button" onclick="startQuiz()">START</button>
+        </div>
+
+        <!-- クイズ質問画面 -->
+        <div class="screen" id="quiz-question">
+            <div class="screen-label">/quiz/17:30~</div>
+            <button class="back-button">←</button>
+            <div class="question-title" id="question-text">quiz<br>question 1</div>
+            <div class="answer-grid">
+                <div class="answer-button" onclick="nextQuestion()">1</div>
+                <div class="answer-button" onclick="nextQuestion()">2</div>
+                <div class="answer-button" onclick="nextQuestion()">3</div>
+                <div class="answer-button" onclick="nextQuestion()">4</div>
+            </div>
+        </div>
+
+        <!-- クイズ確認画面 -->
+        <div class="screen" id="quiz-end">
+            <div class="screen-label">/quiz/17:30~</div>
+            <button class="back-button" onclick="goToScreen('home')">←</button>
+            <div>
+                <div class="end-title">以下の内容で送信しますか？</div>
+                <button class="submit-button" onclick="submitQuiz()">送信</button>
+            </div>
+        </div>
+
+        <!-- クイズ完了画面 -->
+        <div class="screen" id="quiz-complete">
+            <div class="screen-label">/quiz/17:30~</div>
+            <div>
+                <div class="end-title">quiz</div>
+                <div class="end-message">Thank you<br>for much!!</div>
+                <button class="submit-button" onclick="returnHome()">ホームに戻る</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fog-transition">
+        <div class="fog fog1"></div>
+        <div class="fog fog2"></div>
+        <div class="fog fog3"></div>
+    </div>
+
+    <script>
+        // グローバル変数
+        let currentQuestion = 1;
+        const totalQuestions = 10;
+        let quizCompleted = false;
+        let previousScreen = '';
+
+        const committeeNames = {
+            'yakuinkai': '役員会',
+            'koho': '広報委員会',
+            'album': 'アルバム編集委員会',
+            'health': '学生健康委員会',
+            'chiiki': '学生地域活動推進委員会',
+            'kotsu': '交通安全対策専門委員会',
+            'kodaisai': '工大祭実行委員会'
+        };
+
+        // 基本的な画面遷移関数
+        function goToScreen(screenId) {
+            if (quizCompleted && screenId === 'quiz') {
+                return;
+            }
+
+            const fog = document.querySelector('.fog-transition');
+            fog.classList.add('animate');
+            
+            setTimeout(function() {
+                const screens = document.querySelectorAll('.screen');
+                screens.forEach(function(screen) {
+                    screen.classList.remove('active');
+                });
+                document.getElementById(screenId).classList.add('active');
+            }, 500);
+            
+            setTimeout(function() {
+                fog.classList.remove('animate');
+            }, 1000);
+        }
+
+        // 委員会動画画面への遷移
+        function goToCommitteeVideo(committeeId, fromScreen) {
+            previousScreen = fromScreen;
+            const committeeName = committeeNames[committeeId];
+            const screen = document.getElementById('committee-videos');
+            
+            screen.className = 'screen';
+            screen.classList.add(committeeId);
+            
+            document.getElementById('video-title').textContent = committeeName;
+            document.getElementById('video-label').textContent = 
+                fromScreen === 'move-detail' ? '/move/OB.OG...' : '/move/message...';
+            
+            goToScreen('committee-videos');
+        }
+
+        // 動画画面から戻る
+        function backFromVideo() {
+            goToScreen(previousScreen);
+        }
+
+        // 委員会写真画面への遷移
+        function goToCommitteePicture(committeeId) {
+            const committeeName = committeeNames[committeeId];
+            const screen = document.getElementById('picture-detail');
+            
+            screen.className = 'screen';
+            screen.classList.add(committeeId);
+            
+            document.getElementById('picture-title').textContent = committeeName;
+            
+            goToScreen('picture-detail');
+        }
+
+        // クイズ開始
+        function startQuiz() {
+            if (quizCompleted) {
+                return;
+            }
+            currentQuestion = 1;
+            updateQuestion();
+            goToScreen('quiz-question');
+        }
+
+        // 質問表示を更新
+        function updateQuestion() {
+            const questionText = document.getElementById('question-text');
+            questionText.innerHTML = 'quiz<br>question ' + currentQuestion;
+        }
+
+        // 次の質問へ
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                updateQuestion();
+            } else {
+                goToScreen('quiz-end');
+            }
+        }
+
+        // クイズ送信
+        function submitQuiz() {
+            goToScreen('quiz-complete');
+        }
+
+        // ホームに戻る
+        function returnHome() {
+            quizCompleted = true;
+            document.getElementById('quiz-button').classList.add('disabled');
+            goToScreen('home');
+        }
+    </script>
+</body>
+</html>

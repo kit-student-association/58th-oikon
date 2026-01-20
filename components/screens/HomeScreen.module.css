@@ -1,0 +1,87 @@
+.homeScreen {
+  padding-top: 120px;
+  align-items: center;
+}
+
+.menuTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 60px;
+  color: #333;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.menuButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 50px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 24px;
+  color: #333;
+  font-family: inherit;
+}
+
+.menuButton:hover {
+  background: #333;
+  color: white;
+}
+
+.menuButton.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .homeScreen {
+    padding-top: 100px;
+  }
+
+  .menuTitle {
+    font-size: 36px;
+    margin-bottom: 50px;
+  }
+
+  .menuGrid {
+    gap: 30px;
+    max-width: 500px;
+  }
+
+  .menuButton {
+    padding: 40px 30px;
+    font-size: 20px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .homeScreen {
+    padding-top: 80px;
+  }
+
+  .menuTitle {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  .menuGrid {
+    gap: 20px;
+    max-width: 300px;
+  }
+
+  .menuButton {
+    padding: 30px 20px;
+    font-size: 16px;
+  }
+}
