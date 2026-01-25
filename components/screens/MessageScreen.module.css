@@ -36,6 +36,8 @@
   font-size: 16px;
   color: #333;
   font-family: inherit;
+  text-decoration: none;
+  display: block;
 }
 
 .moveButton:hover {

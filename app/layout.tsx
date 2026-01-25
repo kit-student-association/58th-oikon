@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AppProvider } from '@/context/AppContext';
+import HeaderNav from '@/components/HeaderNav';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -14,8 +15,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        />
+      </head>
       <body>
-        <AppProvider>{children}</AppProvider>
+        <AppProvider>
+          <HeaderNav />
+          {children}
+        </AppProvider>
       </body>
     </html>
   );
