@@ -1,20 +1,15 @@
 import Link from 'next/link';
-import ScreenLabel from '@/components/ScreenLabel';
-import baseStyles from '../../route-screen.module.css';
-import videoStyles from '@/components/screens/CommitteeVideosScreen.module.css';
-import backStyles from '@/components/BackButton.module.css';
 
 export default function MovieObogPage() {
   return (
-    <main className={`${baseStyles.screen} ${videoStyles.videosScreen}`}>
-      <ScreenLabel label="/movie/obog" />
-      <Link href="/movie" className={backStyles.backButton}>
+    <main className="routeScreen videosScreen">
+      <Link href="/movie" className="backButton">
         ←
       </Link>
-      <div className={videoStyles.detailTitle}>OB.OG</div>
-      <div className={videoStyles.videoGrid}>
+      <div className="detailTitle">OB.OG</div>
+      <div className="videoGrid">
         {[1, 2, 3, 4, 5, 6].map((num) => (
-          <button key={num} className={videoStyles.videoItem} type="button">
+          <button key={num} className="videoItem" type="button">
             動画 {num}
           </button>
         ))}

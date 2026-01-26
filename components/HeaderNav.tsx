@@ -3,8 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import styles from './HeaderNav.module.css';
-
 const menuItems = [
   { label: 'Home', href: '/' },
   { label: 'Picture', href: '/picture' },
@@ -22,14 +20,14 @@ export default function HeaderNav() {
 
   return (
     <>
-      <header className={styles.header}>
-        <div className={styles.brand}>第58期学友会</div>
-        <nav className={styles.desktopNav}>
+      <header className="header">
+        <div className="brand">第58期 追い出しコンパ</div>
+        <nav className="desktopNav">
           {menuItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`${styles.navLink} ${pathname === item.href ? styles.active : ''}`}
+              className={`navLink ${pathname === item.href ? 'navLinkActive' : ''}`}
             >
               {item.label}
             </Link>
@@ -37,28 +35,28 @@ export default function HeaderNav() {
         </nav>
         <button
           type="button"
-          className={`${styles.hamburger} ${isOpen ? styles.hamburgerOpen : ''}`}
+          className={`hamburger ${isOpen ? 'hamburgerOpen' : ''}`}
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label="メニューを開閉"
         >
-          <span className={styles.materialIcon}>
+          <span className="materialIcon">
             {isOpen ? 'close' : 'menu'}
           </span>
         </button>
       </header>
       <div
-        className={`${styles.mobileOverlay} ${isOpen ? styles.show : ''}`}
+        className={`mobileOverlay ${isOpen ? 'show' : ''}`}
         onClick={() => setIsOpen(false)}
       />
       <nav
         id="mobile-menu"
-        className={`${styles.mobileMenu} ${isOpen ? styles.show : ''}`}
+        className={`mobileMenu ${isOpen ? 'show' : ''}`}
         aria-hidden={!isOpen}
       >
         {menuItems.map((item) => (
-          <Link key={item.href} href={item.href} className={styles.mobileLink}>
+          <Link key={item.href} href={item.href} className="mobileLink">
             {item.label}
           </Link>
         ))}

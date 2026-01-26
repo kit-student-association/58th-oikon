@@ -14,7 +14,1610 @@ body {
   background: #f5f5f5;
 }
 
+.footer {
+  padding: 24px 20px 36px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 238, 248, 0.96) 0%, rgba(255, 232, 240, 0.96) 100%);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.footerText {
+  font-size: 12px;
+  color: #6a5c50;
+  letter-spacing: 0.08em;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(255, 238, 248, 0.96) 0%, rgba(255, 232, 240, 0.96) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.brand {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: #3b2f27;
+}
+
+.desktopNav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.navLink {
+  text-decoration: none;
+  font-size: 14px;
+  color: #56473c;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navLink:hover {
+  background: rgba(90, 70, 60, 0.12);
+  color: #2f251f;
+}
+
+.navLinkActive {
+  background: rgba(90, 70, 60, 0.2);
+  color: #231c17;
+}
+
+.hamburger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: linear-gradient(140deg, #ffffff 0%, #f0e5db 100%);
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  box-shadow: 0 12px 24px rgba(31, 24, 20, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.materialIcon {
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  color: #3a2f28;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  transition: transform 0.25s ease;
+}
+
+.hamburger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px rgba(31, 24, 20, 0.18);
+}
+
+.hamburgerOpen .materialIcon {
+  transform: rotate(90deg);
+}
+
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 20, 18, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 15;
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(320px, 82vw);
+  padding: 92px 24px 24px;
+  background: linear-gradient(135deg, #ffeef8 0%, #ffe8f0 100%);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
+  display: grid;
+  gap: 16px;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  z-index: 20;
+}
+
+.mobileLink {
+  text-decoration: none;
+  font-size: 18px;
+  color: #3b2f27;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.backButton {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #333;
+  padding: 10px 15px;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.backButton:hover {
+  color: #666;
+}
+
+.backButtonHidden {
+  display: none;
+}
+
+.phoneContainer {
+  width: 100%;
+  min-height: 100vh;
+  background: white;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  min-height: calc(100vh - 72px);
+  background: linear-gradient(135deg, #ffeef8 0%, #ffe8f0 100%);
+  padding: 80px 60px;
+  position: relative;
+  color: #333;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.screenLabel {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+}
+
+.fogTransition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+}
+
+.fogTransition.animate {
+  opacity: 1;
+}
+
+.fog {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 20%,
+    rgba(255, 255, 255, 0.6) 40%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.6) 60%,
+    rgba(255, 255, 255, 0.3) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+}
+
+.fogTransition.animate .fog {
+  animation: fogMove 1s ease-in-out;
+}
+
+.fog1 {
+  top: 0;
+  animation-delay: 0s;
+}
+
+.fog2 {
+  top: 0;
+  animation-delay: 0.15s;
+  opacity: 0.7;
+}
+
+.fog3 {
+  top: 0;
+  animation-delay: 0.3s;
+  opacity: 0.5;
+}
+
+@keyframes fogMove {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    left: 0;
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.yakuinkai {
+  background: linear-gradient(to bottom, #ffffff 0%, #a8d0ff 100%);
+}
+
+.koho {
+  background: linear-gradient(to bottom, #ffffff 0%, #a8f5a8 100%);
+}
+
+.album {
+  background: linear-gradient(to bottom, #ffffff 0%, #b3e5fc 100%);
+}
+
+.health {
+  background: linear-gradient(to bottom, #ffffff 0%, #ffe699 100%);
+}
+
+.chiiki {
+  background: linear-gradient(to bottom, #ffffff 0%, #ffcc99 100%);
+}
+
+.kotsu {
+  background: linear-gradient(to bottom, #ffffff 0%, #7a94c4 100%);
+}
+
+.kodaisai {
+  background: linear-gradient(to bottom, #ffffff 0%, #ffb3b3 100%);
+}
+
+.routeScreen {
+  min-height: calc(100vh - 72px);
+  background: linear-gradient(135deg, #ffeef8 0%, #ffe8f0 100%);
+  padding: 80px 60px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1023px) {
+  .backButton {
+    top: 25px;
+    left: 30px;
+    font-size: 28px;
+  }
+
+  .screen {
+    padding: 60px 40px;
+  }
+
+  .screenLabel {
+    font-size: 13px;
+  }
+
+  .routeScreen {
+    padding: 60px 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .header {
+    height: 64px;
+    padding: 0 18px;
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .hamburger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .routeScreen {
+    min-height: calc(100vh - 64px);
+  }
+}
+
+@media (max-width: 900px) {
+  .screen {
+    min-height: calc(100vh - 64px);
+  }
+}
+
+@media (max-width: 767px) {
+  .backButton {
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    padding: 5px 10px;
+  }
+
+  .screen {
+    padding: 40px 20px;
+  }
+
+  .screenLabel {
+    font-size: 12px;
+    top: 10px;
+    left: 10px;
+  }
+
+  .routeScreen {
+    padding: 40px 20px;
+  }
+}
+
+.adminContent {
+  margin: 0 auto;
+  max-width: 520px;
+  text-align: center;
+}
+
+.adminTitle {
+  font-size: 36px;
+  font-style: italic;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.adminBody {
+  font-size: 16px;
+  color: #666;
+}
+
+@media (max-width: 1023px) {
+  .adminTitle {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .adminTitle {
+    font-size: 20px;
+  }
+
+  .adminBody {
+    font-size: 14px;
+  }
+}
+
 /* レスポンシブブレークポイント */
 /* PC: 1024px以上 */
 /* タブレット: 768px - 1023px */
 /* スマホ: 767px以下 */
+
+
+/* components/screens/CommitteeVideosScreen.module.css */
+.videosScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.videosScreen .detailTitle {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.videosScreen .videoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.videosScreen .videoItem {
+  background: white;
+  border: 2px solid #333;
+  padding: 50px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 18px;
+  color: #333;
+  font-family: inherit;
+}
+
+.videosScreen .videoItem:hover {
+  background: #ff6b6b;
+  color: white;
+  border-color: #ff6b6b;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .videosScreen {
+    padding-top: 80px;
+  }
+
+  .videosScreen .detailTitle {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .videosScreen .videoGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 550px;
+  }
+
+  .videosScreen .videoItem {
+    padding: 40px 25px;
+    font-size: 16px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .videosScreen {
+    padding-top: 60px;
+  }
+
+  .videosScreen .detailTitle {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .videosScreen .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 300px;
+  }
+
+  .videosScreen .videoItem {
+    padding: 40px 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* components/screens/FlowScreen.module.css */
+.flowScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.flowTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.flowHeader {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.flowMainTitle {
+  font-size: 32px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.flowVenue {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.flowAddress {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.flowLink {
+  display: inline-block;
+  color: #4a90e2;
+  text-decoration: none;
+  font-size: 18px;
+  border-bottom: 1px solid #4a90e2;
+  transition: all 0.3s;
+}
+
+.flowLink:hover {
+  color: #357abd;
+  border-bottom-color: #357abd;
+}
+
+.flowSchedule {
+  margin-top: 40px;
+  text-align: left;
+  max-width: 500px;
+  width: 100%;
+}
+
+.flowScheduleItem {
+  background: white;
+  border: 2px solid #333;
+  padding: 25px 30px;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #333;
+}
+
+.flowTime {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .flowScreen {
+    padding-top: 80px;
+  }
+
+  .flowTitle {
+    font-size: 36px;
+    margin-bottom: 40px;
+  }
+
+  .flowMainTitle {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .flowVenue {
+    font-size: 18px;
+  }
+
+  .flowAddress {
+    font-size: 16px;
+  }
+
+  .flowLink {
+    font-size: 16px;
+  }
+
+  .flowSchedule {
+    max-width: 400px;
+  }
+
+  .flowScheduleItem {
+    padding: 20px 25px;
+    font-size: 16px;
+  }
+
+  .flowTime {
+    font-size: 18px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .flowScreen {
+    padding-top: 60px;
+  }
+
+  .flowTitle {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .flowMainTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .flowVenue {
+    font-size: 16px;
+  }
+
+  .flowAddress {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .flowLink {
+    font-size: 14px;
+  }
+
+  .flowSchedule {
+    margin-top: 30px;
+    max-width: 280px;
+  }
+
+  .flowScheduleItem {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .flowTime {
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+}
+
+
+/* components/screens/HomeScreen.module.css */
+.homeScreen {
+  padding-top: 120px;
+  align-items: center;
+}
+
+.menuTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 60px;
+  color: #333;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.menuButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 50px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 24px;
+  color: #333;
+  font-family: inherit;
+}
+
+.menuButton:hover {
+  background: #333;
+  color: white;
+}
+
+.menuButton.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .homeScreen {
+    padding-top: 100px;
+  }
+
+  .menuTitle {
+    font-size: 36px;
+    margin-bottom: 50px;
+  }
+
+  .menuGrid {
+    gap: 30px;
+    max-width: 500px;
+  }
+
+  .menuButton {
+    padding: 40px 30px;
+    font-size: 20px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .homeScreen {
+    padding-top: 80px;
+  }
+
+  .menuTitle {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  .menuGrid {
+    gap: 20px;
+    max-width: 300px;
+  }
+
+  .menuButton {
+    padding: 30px 20px;
+    font-size: 16px;
+  }
+}
+
+
+/* components/screens/MessageScreen.module.css */
+.messageScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.messageScreen .moveTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.messageScreen .detailTitle {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.messageScreen .moveGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.messageScreen .moveButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 25px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  color: #333;
+  font-family: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.messageScreen .moveButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .messageScreen {
+    padding-top: 80px;
+  }
+
+  .messageScreen .moveTitle {
+    font-size: 36px;
+  }
+
+  .messageScreen .detailTitle {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .messageScreen .moveGrid {
+    max-width: 500px;
+  }
+
+  .messageScreen .moveButton {
+    padding: 22px 18px;
+    font-size: 15px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .messageScreen {
+    padding-top: 60px;
+  }
+
+  .messageScreen .moveTitle {
+    font-size: 24px;
+  }
+
+  .messageScreen .detailTitle {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .messageScreen .moveGrid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 300px;
+  }
+
+  .messageScreen .moveButton {
+    padding: 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* components/screens/MoveDetailScreen.module.css */
+.moveDetailScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.moveDetailScreen .moveTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.moveDetailScreen .detailTitle {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.moveDetailScreen .moveGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.moveDetailScreen .moveButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 25px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  color: #333;
+  font-family: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.moveDetailScreen .moveButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .moveDetailScreen {
+    padding-top: 80px;
+  }
+
+  .moveDetailScreen .moveTitle {
+    font-size: 36px;
+  }
+
+  .moveDetailScreen .detailTitle {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .moveDetailScreen .moveGrid {
+    max-width: 500px;
+  }
+
+  .moveDetailScreen .moveButton {
+    padding: 22px 18px;
+    font-size: 15px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .moveDetailScreen {
+    padding-top: 60px;
+  }
+
+  .moveDetailScreen .moveTitle {
+    font-size: 24px;
+  }
+
+  .moveDetailScreen .detailTitle {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .moveDetailScreen .moveGrid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 300px;
+  }
+
+  .moveDetailScreen .moveButton {
+    padding: 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* components/screens/MoveScreen.module.css */
+.moveScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.moveScreen .moveTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 60px;
+  color: #333;
+}
+
+.moveScreen .moveGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.moveScreen .moveButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 20px;
+  color: #333;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.moveScreen .moveButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .moveScreen {
+    padding-top: 80px;
+  }
+
+  .moveScreen .moveTitle {
+    font-size: 36px;
+    margin-bottom: 50px;
+  }
+
+  .moveScreen .moveGrid {
+    gap: 20px;
+    max-width: 400px;
+  }
+
+  .moveScreen .moveButton {
+    padding: 25px;
+    font-size: 18px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .moveScreen {
+    padding-top: 60px;
+  }
+
+  .moveScreen .moveTitle {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  .moveScreen .moveGrid {
+    gap: 15px;
+    max-width: 300px;
+  }
+
+  .moveScreen .moveButton {
+    padding: 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* components/screens/PictureDetailScreen.module.css */
+.pictureDetailScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.pictureDetailScreen .detailTitle {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.pictureDetailScreen .videoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.pictureDetailScreen .videoItem {
+  background: white;
+  border: 2px solid #333;
+  padding: 50px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 18px;
+  color: #333;
+  font-family: inherit;
+}
+
+.pictureDetailScreen .videoItem:hover {
+  background: #ff6b6b;
+  color: white;
+  border-color: #ff6b6b;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .pictureDetailScreen {
+    padding-top: 80px;
+  }
+
+  .pictureDetailScreen .detailTitle {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .pictureDetailScreen .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 450px;
+  }
+
+  .pictureDetailScreen .videoItem {
+    padding: 45px 25px;
+    font-size: 16px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .pictureDetailScreen {
+    padding-top: 60px;
+  }
+
+  .pictureDetailScreen .detailTitle {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .pictureDetailScreen .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 300px;
+  }
+
+  .pictureDetailScreen .videoItem {
+    padding: 40px 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* components/screens/PictureScreen.module.css */
+.pictureScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.pictureScreen .pictureTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 60px;
+  color: #333;
+}
+
+.pictureScreen .pictureList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.pictureScreen .pictureItem {
+  background: white;
+  border: 2px solid #333;
+  padding: 25px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  color: #333;
+  font-family: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.pictureScreen .pictureItem:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .pictureScreen {
+    padding-top: 80px;
+  }
+
+  .pictureScreen .pictureTitle {
+    font-size: 36px;
+    margin-bottom: 50px;
+  }
+
+  .pictureScreen .pictureList {
+    max-width: 500px;
+  }
+
+  .pictureScreen .pictureItem {
+    padding: 22px 18px;
+    font-size: 15px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .pictureScreen {
+    padding-top: 60px;
+  }
+
+  .pictureScreen .pictureTitle {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  .pictureScreen .pictureList {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 300px;
+  }
+
+  .pictureScreen .pictureItem {
+    padding: 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* components/screens/QuizCompleteScreen.module.css */
+.quizCompleteScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.quizCompleteScreen .content {
+  text-align: center;
+}
+
+.quizCompleteScreen .endTitle {
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.quizCompleteScreen .endMessage {
+  font-size: 28px;
+  font-style: italic;
+  color: #666;
+  margin-bottom: 50px;
+}
+
+.quizCompleteScreen .submitButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 20px 60px;
+  font-size: 22px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: block;
+  margin: 0 auto;
+  font-family: inherit;
+}
+
+.quizCompleteScreen .submitButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .quizCompleteScreen .endTitle {
+    font-size: 36px;
+    margin-bottom: 25px;
+  }
+
+  .quizCompleteScreen .endMessage {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  .quizCompleteScreen .submitButton {
+    padding: 18px 50px;
+    font-size: 20px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .quizCompleteScreen .endTitle {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .quizCompleteScreen .endMessage {
+    font-size: 18px;
+    margin-bottom: 30px;
+  }
+
+  .quizCompleteScreen .submitButton {
+    padding: 15px 40px;
+    font-size: 16px;
+  }
+}
+
+
+/* components/screens/QuizEndScreen.module.css */
+.quizEndScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.quizEndScreen .content {
+  text-align: center;
+}
+
+.quizEndScreen .endTitle {
+  font-size: 36px;
+  font-style: italic;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.quizEndScreen .submitButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 20px 60px;
+  font-size: 22px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: block;
+  margin: 0 auto;
+  font-family: inherit;
+}
+
+.quizEndScreen .submitButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .quizEndScreen .endTitle {
+    font-size: 30px;
+    margin-bottom: 35px;
+  }
+
+  .quizEndScreen .submitButton {
+    padding: 18px 50px;
+    font-size: 20px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .quizEndScreen .endTitle {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .quizEndScreen .submitButton {
+    padding: 15px 40px;
+    font-size: 16px;
+  }
+}
+
+
+/* components/screens/QuizQuestionScreen.module.css */
+.quizQuestionScreen {
+  padding-top: 100px;
+  align-items: center;
+}
+
+.questionTitle {
+  text-align: center;
+  font-size: 36px;
+  font-style: italic;
+  margin-bottom: 60px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.answerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 500px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.answerButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 70px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 36px;
+  font-style: italic;
+  color: #333;
+  font-family: inherit;
+}
+
+.answerButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .quizQuestionScreen {
+    padding-top: 80px;
+  }
+
+  .questionTitle {
+    font-size: 28px;
+    margin-bottom: 50px;
+  }
+
+  .answerGrid {
+    gap: 25px;
+    max-width: 400px;
+  }
+
+  .answerButton {
+    padding: 60px 35px;
+    font-size: 30px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .quizQuestionScreen {
+    padding-top: 60px;
+  }
+
+  .questionTitle {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .answerGrid {
+    gap: 15px;
+    max-width: 280px;
+    margin-bottom: 30px;
+  }
+
+  .answerButton {
+    padding: 50px 20px;
+    font-size: 24px;
+  }
+}
+
+
+/* components/screens/QuizScreen.module.css */
+.quizScreen {
+  padding-top: 120px;
+  align-items: center;
+}
+
+.quizTitle {
+  text-align: center;
+  font-size: 48px;
+  font-style: italic;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.quizSubtitle {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 60px;
+  color: #666;
+}
+
+.quizTime {
+  text-align: center;
+  font-size: 56px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.quizTimeLabel {
+  text-align: center;
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.startQuizButton {
+  background: white;
+  border: 2px solid #333;
+  padding: 20px 60px;
+  font-size: 22px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: block;
+  margin: 0 auto;
+  font-family: inherit;
+}
+
+.startQuizButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .quizScreen {
+    padding-top: 100px;
+  }
+
+  .quizTitle {
+    font-size: 36px;
+    margin-bottom: 25px;
+  }
+
+  .quizSubtitle {
+    font-size: 18px;
+    margin-bottom: 50px;
+  }
+
+  .quizTime {
+    font-size: 46px;
+  }
+
+  .quizTimeLabel {
+    font-size: 14px;
+  }
+
+  .startQuizButton {
+    padding: 18px 50px;
+    font-size: 20px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .quizScreen {
+    padding-top: 80px;
+  }
+
+  .quizTitle {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .quizSubtitle {
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  .quizTime {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .quizTimeLabel {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .startQuizButton {
+    padding: 15px 40px;
+    font-size: 16px;
+  }
+}
+
+
+/* components/screens/StartScreen.module.css */
+.startScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.startScreen .content {
+  text-align: center;
+}
+
+.startScreen .title {
+  font-size: 36px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.startScreen .clickStart {
+  font-style: italic;
+  font-size: 20px;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.startScreen .clickStart:hover {
+  color: #333;
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .startScreen .title {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  .startScreen .clickStart {
+    font-size: 18px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 767px) {
+  .startScreen .title {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .startScreen .clickStart {
+    font-size: 14px;
+  }
+}

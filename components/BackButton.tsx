@@ -2,7 +2,6 @@
 
 import { useApp } from '@/context/AppContext';
 import { ScreenId } from '@/types';
-import styles from './BackButton.module.css';
 
 interface BackButtonProps {
   to: ScreenId;
@@ -14,7 +13,7 @@ export default function BackButton({ to, customAction, hidden = false }: BackBut
   const { goToScreen } = useApp();
 
   if (hidden) {
-    return <button className={`${styles.backButton} ${styles.hidden}`}>←</button>;
+    return <button className="backButton backButtonHidden">←</button>;
   }
 
   const handleClick = () => {
@@ -26,7 +25,7 @@ export default function BackButton({ to, customAction, hidden = false }: BackBut
   };
 
   return (
-    <button className={styles.backButton} onClick={handleClick}>
+    <button className="backButton" onClick={handleClick}>
       ←
     </button>
   );

@@ -5,22 +5,21 @@ import { committees } from '@/constants/committees';
 import Screen from '../Screen';
 import ScreenLabel from '../ScreenLabel';
 import BackButton from '../BackButton';
-import styles from './MessageScreen.module.css';
 
 export default function MessageScreen() {
   const { goToCommitteeVideo } = useApp();
 
   return (
-    <Screen id="message" className={styles.messageScreen}>
+    <Screen id="message" className="messageScreen">
       <ScreenLabel label="/move/message" />
       <BackButton to="move" />
-      <div className={styles.moveTitle}>move</div>
-      <div className={styles.detailTitle}>message</div>
-      <div className={styles.moveGrid}>
+      <div className="moveTitle">move</div>
+      <div className="detailTitle">message</div>
+      <div className="moveGrid">
         {committees.map((committee) => (
           <button
             key={committee.id}
-            className={styles.moveButton}
+            className="moveButton"
             onClick={() => goToCommitteeVideo(committee.id, 'message')}
           >
             {committee.name}

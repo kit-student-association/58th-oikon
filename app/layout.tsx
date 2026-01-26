@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import { AppProvider } from '@/context/AppContext';
 import HeaderNav from '@/components/HeaderNav';
 import './globals.css';
-
 export const metadata: Metadata = {
-  title: '第58期学友会',
+  title: '第58期 追い出しコンパ',
   description: '第58期学友会 追い出しコンパ',
 };
 
@@ -25,6 +24,9 @@ export default function RootLayout({
         <AppProvider>
           <HeaderNav />
           {children}
+          <footer className="footer">
+            <p className="footerText">Copyright © 第58期学友会. All Rights Reserved</p>
+          </footer>
         </AppProvider>
       </body>
     </html>
