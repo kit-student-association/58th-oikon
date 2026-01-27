@@ -9,6 +9,7 @@ export type ScreenId =
   | 'photo'
   | 'photo-detail'
   | 'quiz'
+  | 'quiz-nickname'
   | 'quiz-question'
   | 'quiz-end'
   | 'quiz-complete';
