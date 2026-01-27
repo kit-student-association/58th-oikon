@@ -8,6 +8,7 @@ export { default as CommitteeVideosScreen } from './CommitteeVideosScreen';
 export { default as PictureScreen } from './PictureScreen';
 export { default as PictureDetailScreen } from './PictureDetailScreen';
 export { default as QuizScreen } from './QuizScreen';
+export { default as QuizNicknameScreen } from './QuizNicknameScreen';
 export { default as QuizQuestionScreen } from './QuizQuestionScreen';
 export { default as QuizEndScreen } from './QuizEndScreen';
 export { default as QuizCompleteScreen } from './QuizCompleteScreen';

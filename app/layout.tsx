@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { AppProvider } from '@/context/AppContext';
+import { QuizProvider } from '@/context/QuizContext';
 import HeaderNav from '@/components/HeaderNav';
 import './globals.css';
 export const metadata: Metadata = {
@@ -22,11 +23,13 @@ export default function RootLayout({
       </head>
       <body>
         <AppProvider>
-          <HeaderNav />
-          {children}
-          <footer className="footer">
-            <p className="footerText">Copyright © 第58期学友会. All Rights Reserved</p>
-          </footer>
+          <QuizProvider>
+            <HeaderNav />
+            {children}
+            <footer className="footer">
+              <p className="footerText">Copyright © 第58期学友会. All Rights Reserved</p>
+            </footer>
+          </QuizProvider>
         </AppProvider>
       </body>
     </html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クイズスライド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 待機画面 */
+        .waiting-screen {
+            font-size: 48px;
+            font-style: italic;
+            color: #333;
+        }
+
+        .waiting-subtitle {
+            font-size: 24px;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        /* 質問画面 */
+        .question-number {
+            font-size: 36px;
+            font-style: italic;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .question-text {
+            font-size: 64px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .timer-display {
+            font-size: 120px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 40px 0;
+        }
+
+        .timer-display.warning {
+            color: #ed8936;
+            animation: pulse 1s infinite;
+        }
+
+        .timer-display.danger {
+            color: #f56565;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .answer-option {
+            background: white;
+            border: 4px solid #333;
+            padding: 40px;
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            border-radius: 15px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .answer-number {
+            font-size: 60px;
+            color: #667eea;
+        }
+
+        .answer-text {
+            font-size: 36px;
+            color: #333;
+        }
+
+        /* タイムアップ画面 */
+        .timeup-message {
+            font-size: 96px;
+            font-weight: bold;
+            color: #f56565;
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* 霧のトランジション */
+        .fog-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+        }
+
+        .fog-transition.animate {
+            opacity: 1;
+        }
+
+        .fog {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.3) 20%,
+                rgba(255, 255, 255, 0.6) 40%,
+                rgba(255, 255, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0.6) 60%,
+                rgba(255, 255, 255, 0.3) 80%,
+                transparent 100%);
+            opacity: 0;
+        }
+
+        .fog-transition.animate .fog {
+            animation: fogMove 1s ease-in-out;
+        }
+
+        .fog1 {
+            top: 0;
+            animation-delay: 0s;
+        }
+
+        .fog2 {
+            top: 0;
+            animation-delay: 0.15s;
+            opacity: 0.7;
+        }
+
+        .fog3 {
+            top: 0;
+            animation-delay: 0.3s;
+            opacity: 0.5;
+        }
+
+        @keyframes fogMove {
+            0% {
+                left: -100%;
+                opacity: 0;
+            }
+            25% {
+                opacity: 1;
+            }
+            50% {
+                left: 0;
+                opacity: 1;
+            }
+            75% {
+                opacity: 1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* 完了画面 */
+        .complete-screen {
+            font-size: 72px;
+            font-style: italic;
+            color: #333;
+        }
+
+        .complete-subtitle {
+            font-size: 36px;
+            color: #666;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- 待機画面 -->
+        <div class="screen active" id="waiting-screen">
+            <div class="waiting-screen">quiz</div>
+            <div class="waiting-subtitle">準備中...</div>
+        </div>
+
+        <!-- 質問画面 -->
+        <div class="screen" id="question-screen">
+            <div class="question-number" id="question-number">Question 1</div>
+            <div class="question-text" id="question-text">質問がここに表示されます</div>
+            <div class="timer-display" id="timer-display">30</div>
+            <div class="answer-options" id="answer-options">
+                <!-- JavaScriptで動的に生成 -->
+            </div>
+        </div>
+
+        <!-- タイムアップ画面 -->
+        <div class="screen" id="timeup-screen">
+            <div class="timeup-message">回答そこまで！</div>
+        </div>
+
+        <!-- 完了画面 -->
+        <div class="screen" id="complete-screen">
+            <div class="complete-screen">quiz</div>
+            <div class="complete-subtitle">Thank you for much!!</div>
+        </div>
+    </div>
+
+    <div class="fog-transition">
+        <div class="fog fog1"></div>
+        <div class="fog fog2"></div>
+        <div class="fog fog3"></div>
+    </div>
+
+    <script>
+        let currentQuestionNumber = 0;
+        let quizStateInterval = null;
+        let lastTimeRemaining = 30;
+
+        // 質問データ（質問文と選択肢）
+        const quizData = {
+            1: {
+                question: '金沢工業大学のキャラクターであるドリバーの正式名称は？',
+                answers: ['Dream Foever', 'Drink Bar', 'Dream Deliver', 'Dream ever']
+            },
+            2: {
+                question: '第58期工大祭のプロ企画できてくれたスペシャルゲストは？',
+                answers: ['トム・ブラウン', 'ゴー☆ジャス', 'おぼんこぼん', 'ラバーガール']
+            },
+            3: {
+                question: '学友会の委員会数は?',
+                answers: ['5', '6', '7', '8']
+            },
+            4: {
+                question: '第58期学友会会長の学科は？',
+                answers: ['応用・バイオ学科', '情報工学科', '電気電子工学科', '航空システム学科']
+            },
+            5: {
+                question: '昨年の秋季研修の1日目に行った場所はどこ？',
+                answers: ['黒壁スクエア', '恐竜博物館', 'うかいミュージアム', '岐阜城']
+            },
+            6: {
+                question: '金沢工業大学の学長のフルネームは？',
+                answers: ['大澤　聡', '大澤　敏', '大澤　智', '大澤　憲']
+            },
+            7: {
+                question: '質問7の内容をここに入力',
+                answers: ['選択肢1', '選択肢2', '選択肢3', '選択肢4']
+            },
+            8: {
+                question: '学生健康委員会委員長清井寛大の誕生日はどこでしょう？',
+                answers: ['1月1日', '3月9日', '4月1日', '8月15日']
+            }
+        };
+
+        // ページ読み込み時に状態監視を開始
+        window.addEventListener('DOMContentLoaded', function() {
+            startQuizStatePolling();
+        });
+
+        // 画面遷移
+        function showScreen(screenId) {
+            const fog = document.querySelector('.fog-transition');
+            fog.classList.add('animate');
+            
+            setTimeout(function() {
+                const screens = document.querySelectorAll('.screen');
+                screens.forEach(function(screen) {
+                    screen.classList.remove('active');
+                });
+                document.getElementById(screenId).classList.add('active');
+            }, 500);
+            
+            setTimeout(function() {
+                fog.classList.remove('animate');
+            }, 1000);
+        }
+
+        // クイズ状態のポーリング
+        function startQuizStatePolling() {
+            updateQuizState();
+            quizStateInterval = setInterval(updateQuizState, 1000);
+        }
+
+        // クイズ状態を更新
+        function updateQuizState() {
+            fetch('/quiz_state')
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    const questionNum = data.current_question;
+                    const timeRemaining = data.time_remaining;
+                    
+                    // クイズ開始前
+                    if (questionNum === 0) {
+                        if (currentQuestionNumber !== 0) {
+                            showScreen('waiting-screen');
+                        }
+                        currentQuestionNumber = 0;
+                        lastTimeRemaining = 30;
+                        return;
+                    }
+
+                    // 質問が変わった
+                    if (questionNum !== currentQuestionNumber) {
+                        currentQuestionNumber = questionNum;
+                        lastTimeRemaining = 30;
+                        
+                        if (questionNum > 8) {
+                            // 完了画面
+                            showScreen('complete-screen');
+                        } else {
+                            // 質問画面
+                            showQuestionScreen(questionNum);
+                        }
+                    }
+
+                    // タイムアップ判定
+                    if (data.is_active && timeRemaining === 0 && lastTimeRemaining > 0) {
+                        showTimeUpScreen();
+                    } else if (data.is_active) {
+                        // タイマー更新
+                        updateTimer(timeRemaining);
+                    } else if (!data.is_active && timeRemaining === 0 && lastTimeRemaining === 0) {
+                        // タイムアップ画面を表示中
+                        // そのまま維持
+                    }
+                    
+                    lastTimeRemaining = timeRemaining;
+                });
+        }
+
+        // 質問画面を表示
+        function showQuestionScreen(questionNum) {
+            const data = quizData[questionNum];
+            
+            if (!data) {
+                console.error('Question data not found for question', questionNum);
+                return;
+            }
+
+            document.getElementById('question-number').textContent = `Question ${questionNum}`;
+            document.getElementById('question-text').textContent = data.question;
+            
+            // 選択肢を生成
+            const optionsContainer = document.getElementById('answer-options');
+            optionsContainer.innerHTML = '';
+            
+            data.answers.forEach(function(answer, index) {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'answer-option';
+                
+                const numberSpan = document.createElement('span');
+                numberSpan.className = 'answer-number';
+                numberSpan.textContent = (index + 1);
+                
+                const textSpan = document.createElement('span');
+                textSpan.className = 'answer-text';
+                textSpan.textContent = answer;
+                
+                optionDiv.appendChild(numberSpan);
+                optionDiv.appendChild(textSpan);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            showScreen('question-screen');
+        }
+
+        // タイムアップ画面を表示
+        function showTimeUpScreen() {
+            showScreen('timeup-screen');
+            
+            // 3秒後に待機画面に戻る
+            setTimeout(function() {
+                showScreen('waiting-screen');
+            }, 3000);
+        }
+
+        // タイマーを更新
+        function updateTimer(timeRemaining) {
+            const timerEl = document.getElementById('timer-display');
+            timerEl.textContent = timeRemaining;
+
+            if (timeRemaining <= 10) {
+                timerEl.className = 'timer-display danger';
+            } else if (timeRemaining <= 20) {
+                timerEl.className = 'timer-display warning';
+            } else {
+                timerEl.className = 'timer-display';
+            }
+        }
+    </script>
+</body>
+</html>
