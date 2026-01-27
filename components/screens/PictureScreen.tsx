@@ -6,20 +6,20 @@ import Screen from '../Screen';
 import ScreenLabel from '../ScreenLabel';
 import BackButton from '../BackButton';
 
-export default function PictureScreen() {
-  const { goToCommitteePicture } = useApp();
+export default function photoScreen() {
+  const { goToCommitteephoto } = useApp();
 
   return (
-    <Screen id="picture" className="pictureScreen">
-      <ScreenLabel label="/picture" />
+    <Screen id="photo" className="photoScreen">
+      <ScreenLabel label="/photo" />
       <BackButton to="home" />
-      <div className="pictureTitle">picture</div>
-      <div className="pictureList">
+      <div className="photoTitle">photo</div>
+      <div className="photoList">
         {committees.map((committee) => (
           <button
             key={committee.id}
-            className="pictureItem"
-            onClick={() => goToCommitteePicture(committee.id)}
+            className="photoItem"
+            onClick={() => goToCommitteephoto(committee.id)}
           >
             {committee.name}
           </button>

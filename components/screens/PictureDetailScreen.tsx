@@ -6,15 +6,15 @@ import Screen from '../Screen';
 import ScreenLabel from '../ScreenLabel';
 import BackButton from '../BackButton';
 
-export default function PictureDetailScreen() {
+export default function photoDetailScreen() {
   const { selectedCommittee } = useApp();
 
   const committeeName = selectedCommittee ? committeeNames[selectedCommittee] : '';
 
   return (
-    <Screen id="picture-detail" className="pictureDetailScreen" committeeStyle={selectedCommittee}>
-      <ScreenLabel label="/picture..." />
-      <BackButton to="picture" />
+    <Screen id="photo-detail" className="photoDetailScreen" committeeStyle={selectedCommittee}>
+      <ScreenLabel label="/photo..." />
+      <BackButton to="photo" />
       <div className="detailTitle">{committeeName}</div>
       <div className="videoGrid">
         {[1, 2, 3, 4].map((num) => (

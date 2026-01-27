@@ -22,8 +22,8 @@ export default function HomeScreen() {
         <button className="menuButton" onClick={() => goToScreen('flow')}>
           flow
         </button>
-        <button className="menuButton" onClick={() => goToScreen('picture')}>
-          picture
+        <button className="menuButton" onClick={() => goToScreen('photo')}>
+          photo
         </button>
         <button className="menuButton" onClick={() => goToScreen('move')}>
           move

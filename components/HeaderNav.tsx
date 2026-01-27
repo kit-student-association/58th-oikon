@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 const menuItems = [
   { label: 'Home', href: '/' },
-  { label: 'Picture', href: '/picture' },
+  { label: 'photo', href: '/photo' },
   { label: 'Movie', href: '/movie' },
   { label: '管理者用', href: '/admin' },
 ];

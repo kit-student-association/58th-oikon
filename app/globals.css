@@ -218,16 +218,14 @@ body {
   position: absolute;
   width: 200%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.3) 20%,
-    rgba(255, 255, 255, 0.6) 40%,
-    rgba(255, 255, 255, 0.8) 50%,
-    rgba(255, 255, 255, 0.6) 60%,
-    rgba(255, 255, 255, 0.3) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 20%,
+      rgba(255, 255, 255, 0.6) 40%,
+      rgba(255, 255, 255, 0.8) 50%,
+      rgba(255, 255, 255, 0.6) 60%,
+      rgba(255, 255, 255, 0.3) 80%,
+      transparent 100%);
   opacity: 0;
 }
 
@@ -257,16 +255,20 @@ body {
     left: -100%;
     opacity: 0;
   }
+
   25% {
     opacity: 1;
   }
+
   50% {
     left: 0;
     opacity: 1;
   }
+
   75% {
     opacity: 1;
   }
+
   100% {
     left: 100%;
     opacity: 0;
@@ -1046,20 +1048,20 @@ body {
 }
 
 
-/* components/screens/PictureDetailScreen.module.css */
-.pictureDetailScreen {
+/* components/screens/photoDetailScreen.module.css */
+.photoDetailScreen {
   padding-top: 100px;
   align-items: center;
 }
 
-.pictureDetailScreen .detailTitle {
+.photoDetailScreen .detailTitle {
   text-align: center;
   font-size: 32px;
   margin-bottom: 50px;
   color: #333;
 }
 
-.pictureDetailScreen .videoGrid {
+.photoDetailScreen .videoGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 25px;
@@ -1067,7 +1069,7 @@ body {
   width: 100%;
 }
 
-.pictureDetailScreen .videoItem {
+.photoDetailScreen .videoItem {
   background: white;
   border: 2px solid #333;
   padding: 50px 30px;
@@ -1079,7 +1081,7 @@ body {
   font-family: inherit;
 }
 
-.pictureDetailScreen .videoItem:hover {
+.photoDetailScreen .videoItem:hover {
   background: #ff6b6b;
   color: white;
   border-color: #ff6b6b;
@@ -1087,22 +1089,22 @@ body {
 
 /* タブレット */
 @media (max-width: 1023px) {
-  .pictureDetailScreen {
+  .photoDetailScreen {
     padding-top: 80px;
   }
 
-  .pictureDetailScreen .detailTitle {
+  .photoDetailScreen .detailTitle {
     font-size: 26px;
     margin-bottom: 40px;
   }
 
-  .pictureDetailScreen .videoGrid {
+  .photoDetailScreen .videoGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
     max-width: 450px;
   }
 
-  .pictureDetailScreen .videoItem {
+  .photoDetailScreen .videoItem {
     padding: 45px 25px;
     font-size: 16px;
   }
@@ -1110,35 +1112,35 @@ body {
 
 /* スマホ */
 @media (max-width: 767px) {
-  .pictureDetailScreen {
+  .photoDetailScreen {
     padding-top: 60px;
   }
 
-  .pictureDetailScreen .detailTitle {
+  .photoDetailScreen .detailTitle {
     font-size: 20px;
     margin-bottom: 30px;
   }
 
-  .pictureDetailScreen .videoGrid {
+  .photoDetailScreen .videoGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
     max-width: 300px;
   }
 
-  .pictureDetailScreen .videoItem {
+  .photoDetailScreen .videoItem {
     padding: 40px 20px;
     font-size: 14px;
   }
 }
 
 
-/* components/screens/PictureScreen.module.css */
-.pictureScreen {
+/* components/screens/photoScreen.module.css */
+.photoScreen {
   padding-top: 100px;
   align-items: center;
 }
 
-.pictureScreen .pictureTitle {
+.photoScreen .photoTitle {
   text-align: center;
   font-size: 48px;
   font-style: italic;
@@ -1146,7 +1148,7 @@ body {
   color: #333;
 }
 
-.pictureScreen .pictureList {
+.photoScreen .photoList {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
@@ -1154,7 +1156,7 @@ body {
   width: 100%;
 }
 
-.pictureScreen .pictureItem {
+.photoScreen .photoItem {
   background: white;
   border: 2px solid #333;
   padding: 25px 20px;
@@ -1168,27 +1170,27 @@ body {
   display: block;
 }
 
-.pictureScreen .pictureItem:hover {
+.photoScreen .photoItem:hover {
   background: #333;
   color: white;
 }
 
 /* タブレット */
 @media (max-width: 1023px) {
-  .pictureScreen {
+  .photoScreen {
     padding-top: 80px;
   }
 
-  .pictureScreen .pictureTitle {
+  .photoScreen .photoTitle {
     font-size: 36px;
     margin-bottom: 50px;
   }
 
-  .pictureScreen .pictureList {
+  .photoScreen .photoList {
     max-width: 500px;
   }
 
-  .pictureScreen .pictureItem {
+  .photoScreen .photoItem {
     padding: 22px 18px;
     font-size: 15px;
   }
@@ -1196,22 +1198,22 @@ body {
 
 /* スマホ */
 @media (max-width: 767px) {
-  .pictureScreen {
+  .photoScreen {
     padding-top: 60px;
   }
 
-  .pictureScreen .pictureTitle {
+  .photoScreen .photoTitle {
     font-size: 24px;
     margin-bottom: 40px;
   }
 
-  .pictureScreen .pictureList {
+  .photoScreen .photoList {
     grid-template-columns: 1fr;
     gap: 15px;
     max-width: 300px;
   }
 
-  .pictureScreen .pictureItem {
+  .photoScreen .photoItem {
     padding: 20px;
     font-size: 14px;
   }
