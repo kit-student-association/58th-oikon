@@ -3,30 +3,29 @@
 import { useApp } from '@/context/AppContext';
 import Screen from '../Screen';
 import ScreenLabel from '../ScreenLabel';
-import styles from './HomeScreen.module.css';
 
 export default function HomeScreen() {
   const { goToScreen, quizCompleted } = useApp();
 
   return (
-    <Screen id="home" className={styles.homeScreen}>
+    <Screen id="home" className="homeScreen">
       <ScreenLabel label="/home" />
-      <div className={styles.menuTitle}>menu</div>
-      <div className={styles.menuGrid}>
+      <div className="menuTitle">menu</div>
+      <div className="menuGrid">
         <button
-          className={`${styles.menuButton} ${quizCompleted ? styles.disabled : ''}`}
+          className={`menuButton ${quizCompleted ? 'disabled' : ''}`}
           onClick={() => goToScreen('quiz')}
           disabled={quizCompleted}
         >
           quiz
         </button>
-        <button className={styles.menuButton} onClick={() => goToScreen('flow')}>
+        <button className="menuButton" onClick={() => goToScreen('flow')}>
           flow
         </button>
-        <button className={styles.menuButton} onClick={() => goToScreen('picture')}>
-          picture
+        <button className="menuButton" onClick={() => goToScreen('photo')}>
+          photo
         </button>
-        <button className={styles.menuButton} onClick={() => goToScreen('move')}>
+        <button className="menuButton" onClick={() => goToScreen('move')}>
           move
         </button>
       </div>

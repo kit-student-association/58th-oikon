@@ -13,7 +13,7 @@ interface AppContextType {
   videoSource: 'move-detail' | 'message' | null;
   goToScreen: (screenId: ScreenId) => void;
   goToCommitteeVideo: (committeeId: CommitteeId, fromScreen: 'move-detail' | 'message') => void;
-  goToCommitteePicture: (committeeId: CommitteeId) => void;
+  goToCommitteephoto: (committeeId: CommitteeId) => void;
   startQuiz: () => void;
   nextQuestion: () => void;
   submitQuiz: () => void;
@@ -55,9 +55,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     goToScreen('committee-videos');
   }, [goToScreen]);
 
-  const goToCommitteePicture = useCallback((committeeId: CommitteeId) => {
+  const goToCommitteephoto = useCallback((committeeId: CommitteeId) => {
     setSelectedCommittee(committeeId);
-    goToScreen('picture-detail');
+    goToScreen('photo-detail');
   }, [goToScreen]);
 
   const backFromVideo = useCallback(() => {
@@ -101,7 +101,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         videoSource,
         goToScreen,
         goToCommitteeVideo,
-        goToCommitteePicture,
+        goToCommitteephoto,
         startQuiz,
         nextQuestion,
         submitQuiz,

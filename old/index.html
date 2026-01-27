@@ -167,7 +167,7 @@
         }
 
         /* 過去動画・写真画面共通 */
-        .move-title, .picture-title, .flow-title {
+        .move-title, .photo-title, .flow-title {
             text-align: center;
             font-size: 24px;
             font-style: italic;
@@ -247,7 +247,7 @@
             margin-bottom: 5px;
         }
 
-        .move-grid, .picture-list {
+        .move-grid, .photo-list {
             display: flex;
             flex-direction: column;
             gap: 15px;
@@ -255,7 +255,7 @@
             margin: 0 auto;
         }
 
-        .move-button, .picture-item {
+        .move-button, .photo-item {
             background: white;
             border: 2px solid #333;
             padding: 20px;
@@ -266,7 +266,7 @@
             color: #333;
         }
 
-        .move-button:hover, .picture-item:hover {
+        .move-button:hover, .photo-item:hover {
             background: #333;
             color: white;
         }
@@ -505,7 +505,7 @@
             <div class="menu-grid">
                 <div class="menu-button" id="quiz-button" onclick="goToScreen('quiz')">quiz</div>
                 <div class="menu-button" onclick="goToScreen('flow')">flow</div>
-                <div class="menu-button" onclick="goToScreen('picture')">picture</div>
+                <div class="menu-button" onclick="goToScreen('photo')">photo</div>
                 <div class="menu-button" onclick="goToScreen('move')">move</div>
             </div>
         </div>
@@ -598,26 +598,26 @@
         </div>
 
         <!-- 写真画面 -->
-        <div class="screen" id="picture">
-            <div class="screen-label">/picture</div>
+        <div class="screen" id="photo">
+            <div class="screen-label">/photo</div>
             <button class="back-button" onclick="goToScreen('home')">←</button>
-            <div class="picture-title">picture</div>
-            <div class="picture-list">
-                <div class="picture-item" onclick="goToCommitteePicture('yakuinkai')">役員会</div>
-                <div class="picture-item" onclick="goToCommitteePicture('koho')">広報委員会</div>
-                <div class="picture-item" onclick="goToCommitteePicture('album')">アルバム編集委員会</div>
-                <div class="picture-item" onclick="goToCommitteePicture('health')">学生健康委員会</div>
-                <div class="picture-item" onclick="goToCommitteePicture('chiiki')">学生地域活動推進委員会</div>
-                <div class="picture-item" onclick="goToCommitteePicture('kotsu')">交通安全対策専門委員会</div>
-                <div class="picture-item" onclick="goToCommitteePicture('kodaisai')">工大祭実行委員会</div>
+            <div class="photo-title">photo</div>
+            <div class="photo-list">
+                <div class="photo-item" onclick="goToCommitteephoto('yakuinkai')">役員会</div>
+                <div class="photo-item" onclick="goToCommitteephoto('koho')">広報委員会</div>
+                <div class="photo-item" onclick="goToCommitteephoto('album')">アルバム編集委員会</div>
+                <div class="photo-item" onclick="goToCommitteephoto('health')">学生健康委員会</div>
+                <div class="photo-item" onclick="goToCommitteephoto('chiiki')">学生地域活動推進委員会</div>
+                <div class="photo-item" onclick="goToCommitteephoto('kotsu')">交通安全対策専門委員会</div>
+                <div class="photo-item" onclick="goToCommitteephoto('kodaisai')">工大祭実行委員会</div>
             </div>
         </div>
 
         <!-- 写真詳細画面 -->
-        <div class="screen" id="picture-detail">
-            <div class="screen-label">/picture...</div>
-            <button class="back-button" onclick="goToScreen('picture')">←</button>
-            <div class="detail-title" id="picture-title">委員会名</div>
+        <div class="screen" id="photo-detail">
+            <div class="screen-label">/photo...</div>
+            <button class="back-button" onclick="goToScreen('photo')">←</button>
+            <div class="detail-title" id="photo-title">委員会名</div>
             <div class="video-grid">
                 <div class="video-item">動画 1</div>
                 <div class="video-item">動画 2</div>
@@ -738,16 +738,16 @@
         }
 
         // 委員会写真画面への遷移
-        function goToCommitteePicture(committeeId) {
+        function goToCommitteephoto(committeeId) {
             const committeeName = committeeNames[committeeId];
-            const screen = document.getElementById('picture-detail');
+            const screen = document.getElementById('photo-detail');
             
             screen.className = 'screen';
             screen.classList.add(committeeId);
             
-            document.getElementById('picture-title').textContent = committeeName;
+            document.getElementById('photo-title').textContent = committeeName;
             
-            goToScreen('picture-detail');
+            goToScreen('photo-detail');
         }
 
         // クイズ開始
