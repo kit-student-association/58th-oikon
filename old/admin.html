@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クイズ管理画面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .login-section {
+            max-width: 400px;
+            margin: 50px auto;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #dd6b20;
+        }
+
+        .status-card {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .status-label {
+            font-weight: bold;
+            color: #4a5568;
+        }
+
+        .status-value {
+            color: #2d3748;
+        }
+
+        .timer {
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .timer.warning {
+            color: #ed8936;
+        }
+
+        .timer.danger {
+            color: #f56565;
+        }
+
+        .question-controls {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .question-btn {
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #cbd5e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .question-btn:hover {
+            background: #edf2f7;
+        }
+
+        .question-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .responses-section {
+            margin-top: 30px;
+        }
+
+        .response-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .response-table th,
+        .response-table td {
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .response-table th {
+            background: #edf2f7;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: #718096;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ログイン画面 -->
+        <div id="login-section" class="login-section">
+            <h1>管理者ログイン</h1>
+            <input type="password" id="admin-password" class="login-input" placeholder="パスワードを入力">
+            <button class="btn btn-primary" onclick="login()">ログイン</button>
+        </div>
+
+        <!-- 管理画面 -->
+        <div id="admin-section" class="hidden">
+            <button class="logout-btn" onclick="logout()">ログアウト</button>
+            
+            <h1>クイズ管理画面</h1>
+
+            <!-- ステータス表示 -->
+            <div class="status-card">
+                <div class="status-item">
+                    <span class="status-label">現在の質問:</span>
+                    <span class="status-value" id="current-question">-</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">状態:</span>
+                    <span class="status-value" id="quiz-status">停止中</span>
+                </div>
+            </div>
+
+            <!-- タイマー -->
+            <div class="timer" id="timer">30</div>
+
+            <!-- 質問選択 -->
+            <h3>質問を選択</h3>
+            <div class="question-controls" id="question-controls">
+                <!-- JavaScriptで生成 -->
+            </div>
+
+            <!-- アクションボタン -->
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="startCurrentQuestion()">質問を開始</button>
+                <button class="btn btn-danger" onclick="stopQuestion()">質問を停止</button>
+                <button class="btn btn-warning" onclick="resetQuiz()">クイズをリセット</button>
+                <button class="btn btn-primary" onclick="loadResponses()">回答を表示</button>
+            </div>
+
+            <!-- 回答表示 -->
+            <div class="responses-section">
+                <h3>回答一覧</h3>
+                <div id="responses-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedQuestion = 1;
+        let timerInterval = null;
+
+        // 質問ボタンを生成
+        function initQuestionButtons() {
+            const container = document.getElementById('question-controls');
+            for (let i = 1; i <= 8; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'question-btn';
+                btn.textContent = `Q${i}`;
+                btn.onclick = () => selectQuestion(i);
+                if (i === 1) btn.classList.add('active');
+                container.appendChild(btn);
+            }
+        }
+
+        // 質問を選択
+        function selectQuestion(num) {
+            selectedQuestion = num;
+            document.querySelectorAll('.question-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index + 1 === num);
+            });
+        }
+
+        // ログイン
+        function login() {
+            const password = document.getElementById('admin-password').value;
+            
+            fetch('/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('login-section').classList.add('hidden');
+                    document.getElementById('admin-section').classList.remove('hidden');
+                    initQuestionButtons();
+                    updateStatus();
+                    startStatusPolling();
+                } else {
+                    alert('パスワードが正しくありません');
+                }
+            });
+        }
+
+        // ログアウト
+        function logout() {
+            fetch('/admin/logout', { method: 'POST' })
+            .then(() => {
+                location.reload();
+            });
+        }
+
+        // 選択した質問を開始
+        function startCurrentQuestion() {
+            fetch('/admin/start_question', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question_number: selectedQuestion })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    updateStatus();
+                    startTimer();
+                }
+            });
+        }
+
+        // 質問を停止
+        function stopQuestion() {
+            fetch('/admin/stop_question', { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    updateStatus();
+                    stopTimer();
+                }
+            });
+        }
+
+        // クイズをリセット
+        function resetQuiz() {
+            if (confirm('クイズをリセットしますか？')) {
+                fetch('/admin/reset_quiz', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        updateStatus();
+                        stopTimer();
+                    }
+                });
+            }
+        }
+
+        // ステータスを更新
+        function updateStatus() {
+            fetch('/admin/quiz_state')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('current-question').textContent = 
+                    data.current_question === 0 ? '未開始' : `Question ${data.current_question}`;
+                document.getElementById('quiz-status').textContent = 
+                    data.is_active ? '実施中' : '停止中';
+                
+                const timerEl = document.getElementById('timer');
+                timerEl.textContent = data.time_remaining;
+                
+                if (data.time_remaining <= 10) {
+                    timerEl.className = 'timer danger';
+                } else if (data.time_remaining <= 20) {
+                    timerEl.className = 'timer warning';
+                } else {
+                    timerEl.className = 'timer';
+                }
+            });
+        }
+
+        // ステータスのポーリング
+        function startStatusPolling() {
+            setInterval(updateStatus, 1000);
+        }
+
+        // タイマーを開始
+        function startTimer() {
+            stopTimer();
+            let timeLeft = 30;
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    stopQuestion();
+                    stopTimer();
+                }
+            }, 1000);
+        }
+
+        // タイマーを停止
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // 回答を読み込み
+        function loadResponses() {
+            fetch('/admin/get_responses')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    displayResponses(data.responses);
+                }
+            });
+        }
+
+        // 回答を表示
+        function displayResponses(responses) {
+            const container = document.getElementById('responses-container');
+            
+            if (responses.length === 0) {
+                container.innerHTML = '<p>まだ回答がありません</p>';
+                return;
+            }
+
+            let html = '<table class="response-table"><thead><tr>';
+            html += '<th>時刻</th><th>ニックネーム</th>';
+            for (let i = 1; i <= 8; i++) {
+                html += `<th>Q${i}</th>`;
+            }
+            html += '<th>正解数</th><th>得点</th>';
+            html += '</tr></thead><tbody>';
+
+            responses.forEach(row => {
+                html += '<tr>';
+                html += `<td>${row.timestamp}</td><td>${row.nickname}</td>`;
+                for (let i = 1; i <= 8; i++) {
+                    html += `<td>${row[`question_${i}`] || '-'}</td>`;
+                }
+                html += `<td>${row.correct_count || '-'}</td>`;
+                html += `<td>${row.score || '-'}%</td>`;
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
