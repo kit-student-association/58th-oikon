@@ -1,10 +1,6 @@
 import admin from 'firebase-admin';
 
-type ServiceAccount = {
-  project_id: string;
-  client_email: string;
-  private_key: string;
-};
+type ServiceAccount = admin.ServiceAccount;
 
 const getServiceAccount = (): ServiceAccount | null => {
   const json = process.env.FIREBASE_ADMIN_SERVICE_ACCOUNT_JSON;
