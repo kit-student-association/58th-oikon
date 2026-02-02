@@ -400,6 +400,228 @@ body {
   color: #666;
 }
 
+.adminPanel {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  gap: 24px;
+}
+
+.adminHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.adminHeader .adminAuthButton {
+  align-self: center;
+}
+
+.adminHeaderActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adminModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 20, 18, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 40;
+}
+
+.adminModal {
+  width: min(520px, 100%);
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 24px 48px rgba(31, 24, 20, 0.2);
+}
+
+.adminModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.adminModalTitle {
+  font-size: 22px;
+  color: #2c1f19;
+}
+
+.adminModalClose {
+  border: none;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #3b2f27;
+}
+
+@media (max-width: 767px) {
+  .adminModal {
+    padding: 20px;
+  }
+}
+.adminCard {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 36px rgba(46, 36, 30, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.adminLinkGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.adminLinkCard {
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #2c1f19;
+  box-shadow: 0 12px 24px rgba(46, 36, 30, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adminLinkCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(46, 36, 30, 0.14);
+}
+
+.adminLinkTitle {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.adminLinkBody {
+  font-size: 14px;
+  color: #5b4a3f;
+}
+
+.adminAuthPage {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #fff6fb 0%, #fdeff4 100%);
+}
+
+.adminAuthCard {
+  width: min(520px, 100%);
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(46, 36, 30, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.adminAuthTitle {
+  font-size: 28px;
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #2c1f19;
+}
+
+.adminAuthForm {
+  display: grid;
+  gap: 16px;
+}
+
+.adminAuthLabel {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: #5b4a3f;
+}
+
+.adminAuthInput,
+.adminAuthTextarea {
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fffafc;
+}
+
+.adminAuthTextarea {
+  resize: vertical;
+}
+
+.adminAuthButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 999px;
+  background: #3b2f27;
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.adminAuthButton:hover {
+  transform: translateY(-1px);
+  background: #2b211b;
+}
+
+.adminAuthButton.secondary {
+  background: #8a7a70;
+}
+
+.adminAuthButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.adminAuthDivider {
+  margin: 28px 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #8d7f74;
+}
+
+.adminAuthError {
+  color: #c0392b;
+  font-size: 13px;
+}
+
+.adminAuthStatus {
+  font-size: 14px;
+  color: #5b4a3f;
+}
+
+.adminAuthActions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 1023px) {
   .adminTitle {
     font-size: 28px;
@@ -1629,18 +1851,16 @@ body {
    =================================== */
 
 .adminQuizPage {
-  padding: 40px;
-  max-width: 1200px;
+  padding: 0;
+  max-width: 1100px;
   margin: 0 auto;
-  min-height: 100vh;
-  background: #f5f5f5;
+  width: 100%;
 }
 
 .adminQuizTitle {
-  font-size: 28px;
-  margin-bottom: 30px;
-  color: #333;
-  text-align: center;
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: #2c1f19;
 }
 
 .adminQuizSectionTitle {
@@ -1649,12 +1869,20 @@ body {
   color: #333;
 }
 
+.adminQuizGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.adminQuizTimerCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .adminQuizStatus {
-  background: white;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0;
 }
 
 .statusItem {
@@ -1678,19 +1906,18 @@ body {
 }
 
 .adminQuizTimer {
-  font-size: 72px;
+  font-size: 64px;
   font-weight: bold;
   text-align: center;
-  color: #667eea;
-  margin: 20px 0;
+  color: #c05a77;
 }
 
 .adminQuizTimer.warning {
-  color: #ed8936;
+  color: #c97c1e;
 }
 
 .adminQuizTimer.danger {
-  color: #f56565;
+  color: #c64646;
 }
 
 .questionControls {
@@ -1715,9 +1942,9 @@ body {
 }
 
 .questionBtn.active {
-  background: #667eea;
+  background: #c05a77;
   color: white;
-  border-color: #667eea;
+  border-color: #c05a77;
 }
 
 .adminQuizControls {
@@ -1749,32 +1976,32 @@ body {
 }
 
 .adminQuizButton.start {
-  border-color: #48bb78;
-  color: #48bb78;
+  border-color: #3f8b66;
+  color: #3f8b66;
 }
 
 .adminQuizButton.start:hover {
-  background: #48bb78;
+  background: #3f8b66;
   color: white;
 }
 
 .adminQuizButton.stop {
-  border-color: #f56565;
-  color: #f56565;
+  border-color: #c64646;
+  color: #c64646;
 }
 
 .adminQuizButton.stop:hover {
-  background: #f56565;
+  background: #c64646;
   color: white;
 }
 
 .adminQuizButton.reset {
-  border-color: #ed8936;
-  color: #ed8936;
+  border-color: #c97c1e;
+  color: #c97c1e;
 }
 
 .adminQuizButton.reset:hover {
-  background: #ed8936;
+  background: #c97c1e;
   color: white;
 }
 
@@ -1782,13 +2009,14 @@ body {
   color: #666;
   font-style: italic;
   padding: 20px;
-  background: white;
+  background: #fffafc;
   border-radius: 8px;
   text-align: center;
 }
 
 .responseTableWrapper {
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .responseTable {
@@ -1797,7 +2025,6 @@ body {
   background: white;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .responseTable th,
@@ -1805,10 +2032,12 @@ body {
   padding: 12px;
   border: 1px solid #e2e8f0;
   text-align: center;
+  word-break: break-word;
+  white-space: normal;
 }
 
 .responseTable th {
-  background: #667eea;
+  background: #c05a77;
   color: white;
   font-weight: bold;
 }
@@ -1824,7 +2053,7 @@ body {
 /* Admin Quiz Page - Tablet */
 @media (max-width: 1023px) {
   .adminQuizPage {
-    padding: 20px;
+    padding: 0;
   }
 
   .questionControls {
@@ -1839,7 +2068,37 @@ body {
 /* Admin Quiz Page - Mobile */
 @media (max-width: 767px) {
   .adminQuizPage {
-    padding: 15px;
+    padding: 0;
+  }
+
+  .adminHeaderActions {
+    width: 100%;
+  }
+
+  .adminHeaderActions .adminAuthButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .adminLinkGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminLinkTitle {
+    font-size: 18px;
+  }
+
+  .adminCard {
+    padding: 18px;
+  }
+
+  .adminAuthForm {
+    gap: 12px;
+  }
+
+  .adminAuthInput,
+  .adminAuthTextarea {
+    font-size: 16px;
   }
 
   .adminQuizTitle {
@@ -1875,6 +2134,7 @@ body {
   .responseTable th,
   .responseTable td {
     padding: 8px 4px;
+    word-break: break-all;
   }
 }
 

@@ -1,5 +1,6 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getDatabase, Database } from 'firebase/database';
+import { getAuth, Auth } from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || '',
@@ -19,14 +20,16 @@ const isFirebaseConfigured = Boolean(
 // Initialize Firebase only once and only if configured
 let app: FirebaseApp | null = null;
 let database: Database | null = null;
+let auth: Auth | null = null;
 
 if (isFirebaseConfigured) {
   try {
     app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
     database = getDatabase(app);
+    auth = getAuth(app);
   } catch (error) {
     console.error('Firebase initialization error:', error);
   }
 }
 
-export { app, database, isFirebaseConfigured };
+export { app, database, auth, isFirebaseConfigured };
